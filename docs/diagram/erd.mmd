@@ -1,0 +1,45 @@
+erDiagram
+  pelanggan ||--o{ hewan : "memiliki"
+  hewan ||--o{ antrian : "mengambil"
+  layanan ||--o{ antrian : "dipakai di"
+  status ||--o{ antrian : "dipakai di"
+  pelanggan {
+    bigint id PK
+    string nama
+    string telepon "max 20"
+    timestamp created_at
+    timestamp updated_at
+  }
+  hewan {
+    bigint id PK
+    bigint pelanggan_id FK "cascade delete"
+    string nama
+    string jenis "max 20"
+    timestamp created_at
+    timestamp updated_at
+  }
+  antrian {
+    bigint id PK
+    string nomor UK "contoh GRM-001"
+    bigint hewan_id FK "cascade delete"
+    bigint layanan_id FK
+    bigint status_id FK
+    timestamp created_at
+    timestamp updated_at
+  }
+  layanan {
+    bigint id PK
+    string kode UK "enum JenisLayanan"
+    string nama_layanan
+    string awalan "max 5"
+    int tarif
+    tinyint prioritas "1 sampai 9"
+    timestamp created_at
+    timestamp updated_at
+  }
+  status {
+    bigint id PK
+    string status UK "enum StatusAntrian"
+    timestamp created_at
+    timestamp updated_at
+  }

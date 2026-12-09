@@ -1,0 +1,91 @@
+classDiagram
+  direction LR
+  class Controller {
+    <<abstract>>
+    #sukses(data, pesan, kode) JsonResponse
+    #pesanHapus() string
+  }
+  class AntrianController {
+    +index(request) JsonResponse
+    +store(request) JsonResponse
+    +show(id) JsonResponse
+    +panggil(request) JsonResponse
+    +mulai(id) JsonResponse
+    +selesai(id) JsonResponse
+    +batal(id) JsonResponse
+    +destroy(id) JsonResponse
+    #pesanHapus() string
+  }
+  class PelangganController {
+    +index() JsonResponse
+    +store(request) JsonResponse
+    +show(id) JsonResponse
+    +destroy(id) JsonResponse
+    #pesanHapus() string
+  }
+  class HewanController {
+    +index() JsonResponse
+    +store(request, pelangganId) JsonResponse
+  }
+  class LayananController {
+    +index() JsonResponse
+    +update(request, id) JsonResponse
+  }
+  class StatusController {
+    +index() JsonResponse
+  }
+  class AntrianServiceInterface {
+    <<interface>>
+    +daftar(status, layanan) Collection
+    +ambilNomor(hewanId, kodeLayanan) Antrian
+    +cari(id) Antrian
+    +panggil(layanan) Antrian
+    +mulai(id) Antrian
+    +selesai(id) Antrian
+    +batal(id) Antrian
+    +hapus(id) void
+  }
+  class PelangganServiceInterface {
+    <<interface>>
+    +semua() Collection
+    +buat(data) Pelanggan
+    +cari(id) Pelanggan
+    +hapus(id) void
+  }
+  class HewanServiceInterface {
+    <<interface>>
+    +semua() Collection
+    +tambahUntukPelanggan(pelangganId, data) Hewan
+  }
+  class LayananServiceInterface {
+    <<interface>>
+    +semua() Collection
+    +ubah(id, data) Layanan
+  }
+  class StatusServiceInterface {
+    <<interface>>
+    +semua() Collection
+  }
+  class AntrianService {
+    -idStatus(status) int
+    -ubahStatus(id, statusBoleh, statusBaru) Antrian
+  }
+  class PelangganService
+  class HewanService
+  class LayananService
+  class StatusService
+  Controller <|-- AntrianController
+  Controller <|-- PelangganController
+  Controller <|-- HewanController
+  Controller <|-- LayananController
+  Controller <|-- StatusController
+  AntrianController ..> AntrianServiceInterface : DI
+  PelangganController ..> PelangganServiceInterface : DI
+  HewanController ..> HewanServiceInterface : DI
+  LayananController ..> LayananServiceInterface : DI
+  StatusController ..> StatusServiceInterface : DI
+  AntrianServiceInterface <|.. AntrianService
+  PelangganServiceInterface <|.. PelangganService
+  HewanServiceInterface <|.. HewanService
+  LayananServiceInterface <|.. LayananService
+  StatusServiceInterface <|.. StatusService
