@@ -1,0 +1,73 @@
+classDiagram
+  class Pelanggan {
+    +id
+    +nama
+    +telepon
+    +hewan() HasMany
+  }
+  class Hewan {
+    +id
+    +pelanggan_id
+    +nama
+    +jenis
+    +pelanggan() BelongsTo
+    +antrian() HasMany
+  }
+  class Antrian {
+    +id
+    +nomor
+    +hewan_id
+    +layanan_id
+    +status_id
+    +hewan() BelongsTo
+    +layanan() BelongsTo
+    +status() BelongsTo
+  }
+  class Layanan {
+    +id
+    +kode : JenisLayanan
+    +nama_layanan
+    +awalan
+    +tarif
+    +prioritas
+    +antrian() HasMany
+  }
+  class Status {
+    +id
+    +status : StatusAntrian
+    +antrian() HasMany
+  }
+  class JenisLayanan {
+    <<enumeration>>
+    Grooming
+    CekDokter
+    Vaksinasi
+    Darurat
+  }
+  class StatusAntrian {
+    <<enumeration>>
+    Menunggu
+    Dipanggil
+    Dilayani
+    Selesai
+    Batal
+  }
+  class AntrianService
+  class AntrianKosongException {
+    +render() JsonResponse 404
+  }
+  class StatusTidakValidException {
+    +dari : StatusAntrian
+    +ke : StatusAntrian
+    +render() JsonResponse 409
+  }
+  Pelanggan "1" --> "*" Hewan
+  Hewan "1" --> "*" Antrian
+  Layanan "1" --> "*" Antrian
+  Status "1" --> "*" Antrian
+  Layanan ..> JenisLayanan : cast
+  Status ..> StatusAntrian : cast
+  AntrianService ..> AntrianKosongException : throws
+  AntrianService ..> StatusTidakValidException : throws
+  StatusTidakValidException ..> StatusAntrian
+  AntrianService ..> Antrian : mengolah
