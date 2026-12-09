@@ -66,7 +66,6 @@ Semua URL diawali `http://localhost:8000/api`. Untuk request `POST` dan `PUT`, p
 8. **Batalkan** (jika perlu): `PUT /antrian/{id}/batal`. Hanya bisa dari status `menunggu` atau `dipanggil`.
 9. **Pengelolaan data** (opsional): `PUT /layanan/{id}` untuk mengubah tarif atau prioritas layanan, serta `DELETE` untuk menghapus antrian atau pelanggan.
 
-Perpindahan status di luar urutan di atas ditolak dengan kode 409.
 
 ## Endpoint
 
@@ -112,3 +111,5 @@ Kode response: `200` berhasil, `201` data dibuat, `404` data tidak ditemukan ata
 | --- | --- | --- |
 | Khaira Rahma Aprilliani | 4525210108 | Membuat Controller dan routing, membuat ERD dan class diagram, menguji seluruh endpoint di Postman (termasuk skenario validasi 422 dan konflik status 409) beserta collection-nya, dan menulis README (instalasi, alur penggunaan, tabel endpoint) |
 | Ardhelia Salsabila Al-Bahri | 4525210092 | Membuat migrasi dan seeder, Model dan relasi, Service dan Interface, validasi dengan Enum, serta unit test dan feature test |
+
+- Uji update branch oleh khairarhma
